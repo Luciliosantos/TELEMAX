@@ -11,6 +11,7 @@ para o dono), verificação de pagamento por consulta na API e limite de teste.
 """
 import hashlib
 import json
+import os
 import threading
 from datetime import datetime, timedelta, timezone
 
@@ -66,6 +67,35 @@ class BotProcess:
     def _cfg(self):
         return query("SELECT * FROM bv_client_config WHERE user_id=?",
                      (self.user_id,), one=True)
+
+    def _enviar_apk(self, chat):
+        """Envia ao usuário o APK cadastrado no painel deste cliente."""
+        caminho = os.path.join(
+            current_app.instance_path, "uploads", "botvendas",
+            str(self.user_id), "base.apk"
+        )
+        if not os.path.isfile(caminho):
+            telegramapi.send_message(
+                self.token, chat,
+                "⚠️ O aplicativo ainda não está cadastrado. Peça ao administrador para enviar o APK no painel."
+            )
+            return
+
+        cfg = self._cfg()
+        nome = os.path.basename((cfg["apk_filename"] if cfg else "") or "aplicativo.apk")
+        if not nome.lower().endswith(".apk"):
+            nome = "aplicativo.apk"
+        try:
+            with open(caminho, "rb") as arquivo:
+                telegramapi.send_document(self.token, chat, arquivo.read(), nome)
+        except Exception as e:
+            current_app.logger.warning(
+                "botvendas[%s] falha ao enviar APK: %s", self.user_id, e
+            )
+            telegramapi.send_message(
+                self.token, chat,
+                "❌ Não foi possível enviar o APK agora. Tente novamente mais tarde."
+            )
 
     LAYOUT_PADRAO = {"welcome": "Bem-vindo!", "support": "Suporte.",
                       "menus": {"main": {"text": "Menu principal", "rows": []}}}
@@ -257,9 +287,17 @@ class BotProcess:
             telegramapi.send_message(self.token, chat, arg)
         elif tipo == "support":
             telegramapi.answer_callback(self.token, cb["id"])
-            layout = self._layout()
-            telegramapi.send_message(self.token, chat,
-                                     layout.get("support") or "Suporte: contate o proprietário.")
+            if arg.startswith(("http://", "https://")):
+                telegramapi.send_message(
+                    self.token, chat, "Fale com nosso suporte pelo botão abaixo 👇",
+                    [[{"text": "📞 Abrir suporte", "url": arg}]]
+                )
+            else:
+                layout = self._layout()
+                telegramapi.send_message(
+                    self.token, chat,
+                    layout.get("support") or "Suporte: contate o proprietário."
+                )
         elif tipo == "link" and arg.startswith(("http://", "https://")):
             telegramapi.answer_callback(self.token, cb["id"])
             telegramapi.send_message(self.token, chat,

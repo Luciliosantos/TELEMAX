@@ -1,13 +1,23 @@
 {% extends "base.html" %}
 {% block title %}Bot Vendas VPN — Painel{% endblock %}
+{% block head_extra %}<style>
+.bv-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:14px 0 20px}
+.bv-hub-card{display:flex;flex-direction:column;gap:7px;min-height:112px;padding:16px;text-decoration:none!important;color:var(--text,#eef5ff)!important;background:linear-gradient(145deg,#101f49,#0a1534);border:1px solid #1b3b70;border-radius:16px;transition:border-color .18s,transform .18s}
+.bv-hub-card:active{transform:scale(.98)}.bv-hub-card:hover{border-color:#12dfff}
+.bv-hub-card span{font-size:1.5rem}.bv-hub-card b{font-size:.98rem}.bv-hub-card small{color:var(--muted);font-size:.78rem;line-height:1.35}
+.bv-main-nav{align-items:stretch}.bv-main-nav .btn{white-space:normal;text-align:center}
+@media(max-width:480px){.bv-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-hub-card{min-height:104px;padding:13px}}
+</style>{% endblock %}
 {% block content %}
 <section class="sec">
   <h2 class="sec-h">🤖 Bot Vendas VPN — Painel</h2>
-  <div class="panel-nav">
-    <a class="btn btn-neon btn-sm" href="{{ url_for('botvendas.config_page') }}">⚙️ Configurações</a>
-    <a class="btn btn-line btn-sm" href="{{ url_for('botvendas.vpn_planos') }}">📋 Planos VPN</a>
-    <a class="btn btn-line btn-sm" href="{{ url_for('botvendas.editor') }}">🎨 Editor do Bot</a>
-    <a class="btn btn-line btn-sm" href="{{ url_for('botvendas.vendas') }}">💰 Vendas</a>
+  <p class="foot-note" style="margin:0 0 12px">Acesse cada área diretamente. As configurações estão separadas por função.</p>
+  <div class="bv-hub-grid">
+    <a class="bv-hub-card" href="{{ url_for('botvendas.config_page') }}"><span>🤖</span><b>Bot e integrações</b><small>Telegram, pagamentos e aplicativo</small></a>
+    <a class="bv-hub-card" href="{{ url_for('botvendas.vpn_planos') }}"><span>📋</span><b>Planos VPN</b><small>Preços, validade e teste grátis</small></a>
+    <a class="bv-hub-card" href="{{ url_for('botvendas.editor') }}"><span>🎨</span><b>Editor do bot</b><small>Menus, botões e mensagens</small></a>
+    <a class="bv-hub-card" href="{{ url_for('botvendas.vendas') }}"><span>💰</span><b>Vendas</b><small>Histórico e acessos entregues</small></a>
+    <a class="bv-hub-card" href="{{ url_for('botvendas.vps_page') }}"><span>🖥️</span><b>Servidor/VPS</b><small>Conexão SSH e diagnóstico</small></a>
   </div>
   <div class="stat-row">
     <div class="stat"><b>{{ stats|map(attribute='n')|sum if stats else 0 }}</b><span>vendas (todas)</span></div>

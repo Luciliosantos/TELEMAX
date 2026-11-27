@@ -3,6 +3,7 @@
 {% block content %}
 <section class="sec">
   <h2 class="sec-h">💰 Histórico de vendas e operações</h2>
+  {% include "botvendas/partials/_tabs.html" %}
   <a class="btn btn-ghost btn-sm" href="{{ url_for('botvendas.panel') }}">← Voltar</a>
   {% if vendas %}
   <div class="tb-wrap"><table class="tbl">

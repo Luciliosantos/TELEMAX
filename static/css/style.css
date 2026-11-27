@@ -209,7 +209,7 @@ details summary{list-style:none;cursor:pointer;display:inline-block}
 /* Submenu Categorias abre ao toque/clique */
 .nav-drop.open .nav-drop-menu{display:flex;flex-direction:column;gap:4px}
 
-@media (max-width:860px){
+@media (max-width:860px), (max-device-width:860px){
   .foot-grid{grid-template-columns:1fr 1fr}
   /* Logo na primeira linha */
   .brand{order:0;width:100%}
@@ -231,7 +231,7 @@ details summary{list-style:none;cursor:pointer;display:inline-block}
   .tb-wrap{padding:10px 12px}
   .detail-hero{flex-direction:column}
 }
-@media (max-width:560px){
+@media (max-width:560px), (max-device-width:560px){
   .foot-grid{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
   .cta-band{flex-direction:column;align-items:flex-start}
@@ -262,7 +262,7 @@ details summary{list-style:none;cursor:pointer;display:inline-block}
   margin-top: 14px;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (max-device-width:560px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -335,14 +335,3 @@ details.cats-collapse[open] > .cats-grid {
   display: grid;
 }
 
-/* BOT VPN — atalho no painel do cliente (BOT VENDAS AUT-VPN) */
-.botvpn-box{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  margin:18px 0;background:linear-gradient(170deg,var(--card),#0a1740);border:1px solid #00e0ff44;
-  border-radius:14px;padding:16px 18px}
-.botvpn-box h3{margin:0;font-size:1.05rem;color:#fff;display:flex;gap:8px;align-items:center}
-.botvpn-box p{margin:6px 0 0;color:var(--muted);font-size:.9rem;max-width:560px}
-@media (max-width:560px){
-  .botvpn-box{flex-direction:column;align-items:stretch;text-align:center}
-  .botvpn-box p{margin:6px auto 0}
-  .botvpn-box .btn{width:100%}
-}

@@ -648,10 +648,25 @@ def _salvar_draft(user_id, layout):
             (json.dumps(layout, ensure_ascii=False), now(), user_id))
 
 
+def _url_http_valida(valor):
+    """Aceita apenas URLs HTTP(S) completas, com host e sem espaços."""
+    from urllib.parse import urlsplit
+    valor = (valor or "").strip()
+    if not valor or len(valor) > 500 or any(ch.isspace() for ch in valor):
+        return False
+    try:
+        partes = urlsplit(valor)
+        return partes.scheme.lower() in ("http", "https") and bool(partes.netloc and partes.hostname)
+    except ValueError:
+        return False
+
+
 def _validar_acao(acao):
     a = (acao or "").strip()
     if a in ("test", "apk", "support"):
         return a
+    if a.startswith("support:") and _url_http_valida(a[8:]):
+        return a[:510]
     if a.startswith(("menu:", "buy:")):
         return a[:64]
     return None
@@ -675,6 +690,13 @@ def _montar_acao(form):
         if not mensagem:
             return None, "Digite a mensagem que será enviada ao cliente."
         return "msg:" + mensagem[:3500], None
+    if tipo == "support":
+        support_url = (form.get("support_url") or "").strip()
+        if support_url:
+            if not _url_http_valida(support_url):
+                return None, "Informe um link de suporte válido começando com https:// ou http://."
+            return "support:" + support_url, None
+        return "support", None
     acao = _validar_acao(tipo)
     if not acao:
         return None, "Escolha uma ação válida para o botão."
@@ -720,9 +742,10 @@ def _validar_layout(layout, user_id):
                     problemas.append(
                         'Botao "%s" aponta para o menu "%s", que nao existe.'
                         % (texto, acao[5:]))
-                elif acao.startswith("link:") and not acao[5:].startswith(
-                        ("http://", "https://")):
+                elif acao.startswith("link:") and not _url_http_valida(acao[5:]):
                     problemas.append('Botao "%s" tem um link invalido.' % texto)
+                elif acao.startswith("support:") and not _url_http_valida(acao[8:]):
+                    problemas.append('Botao "%s" tem um link de suporte invalido.' % texto)
                 elif acao in ("msg:", ""):
                     problemas.append('Botao "%s" esta sem acao.' % texto)
     return problemas

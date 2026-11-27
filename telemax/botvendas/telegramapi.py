@@ -46,10 +46,29 @@ def get_updates(token, offset=0, timeout=25):
                  timeout=timeout + 10) or []
 
 
+def _keyboard_verde(buttons):
+    """Aplica verde como padrão aos botões inline criados/editados pelo TeleMax.
+
+    Preserva estilos explícitos caso o painel venha a oferecer personalização.
+    """
+    teclado = []
+    for row in buttons or []:
+        linha = []
+        for button in row or []:
+            item = dict(button)
+            item.setdefault("style", "success")
+            linha.append(item)
+        if linha:
+            teclado.append(linha)
+    return teclado
+
+
 def send_message(token, chat_id, text, buttons=None, edit_message_id=None):
     dados = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
     if buttons:
-        dados["reply_markup"] = {"inline_keyboard": buttons}
+        dados["reply_markup"] = {
+            "inline_keyboard": _keyboard_verde(buttons)
+        }
     if edit_message_id:
         dados["message_id"] = edit_message_id
         return _call(token, "editMessageText", dados)

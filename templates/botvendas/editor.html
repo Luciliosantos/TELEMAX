@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% from "botvendas/_ui.html" import badge, rotulo_acao, campos_acao %}
 {% block title %}Editor de botões — BOT VENDAS{% endblock %}
-{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/botvendas.css') }}">{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/botvendas.css') }}?v=20261101-supportfix">{% endblock %}
 {% block content %}
 <section class="bv">
   <div class="bv-crumb"><a href="{{ url_for('botvendas.panel') }}">BOT VENDAS</a> / Editor de botões</div>
+  {% include "botvendas/partials/_tabs.html" %}
   <header class="bv-head">
     <div class="bv-head-txt">
       <h2 class="bv-title">🎨 Editor de botões do bot</h2>
@@ -87,7 +88,7 @@
 
     <div class="bv-btnlist">
       {% for row in menu.rows %}{% set rid = loop.index0 %}{% for b in row %}{% set bid = loop.index0 %}
-      {% set sel = b.action.split(':')[0] if b.action.startswith(('link:', 'msg:')) else b.action %}
+      {% set sel = b.action.split(':')[0] if b.action.startswith(('link:', 'msg:', 'support:')) else b.action %}
       <div class="bv-btnrow">
         <div class="bv-btnrow-main">
           <div class="bv-btnrow-info">
@@ -118,7 +119,7 @@
             <div class="bv-grid">
               <label>Texto do botão<input name="text" maxlength="64" value="{{ b.text }}" required></label>
               <div class="full bv-grid" style="gap:0 18px">
-                {{ campos_acao('edit-' ~ key ~ '-' ~ rid ~ '-' ~ bid, sel, b.action[5:] if b.action.startswith('link:') else '', b.action[4:] if b.action.startswith('msg:') else '', vpn, layout.menus.keys()|list, key, csrf_token()) }}
+                {{ campos_acao('edit-' ~ key ~ '-' ~ rid ~ '-' ~ bid, sel, b.action[5:] if b.action.startswith('link:') else '', b.action[4:] if b.action.startswith('msg:') else '', b.action[8:] if b.action.startswith('support:') else '', vpn, layout.menus.keys()|list, key, csrf_token()) }}
               </div>
             </div>
             <div class="bv-actions end">
@@ -138,7 +139,7 @@
         <div class="bv-grid">
           <label>Texto do botão<input name="text" maxlength="64" placeholder="💰 COMPRAR 🔐" required>
             <span class="bv-field-help">Aceita emoji.</span></label>
-          {{ campos_acao('novo-' ~ key, '', '', '', vpn, layout.menus.keys()|list, key, csrf_token()) }}
+          {{ campos_acao('novo-' ~ key, '', '', '', '', vpn, layout.menus.keys()|list, key, csrf_token()) }}
         </div>
         <div class="bv-actions end"><button class="btn btn-neon" data-loading="Adicionando…">➕ Adicionar botão</button></div>
       </form>
@@ -157,5 +158,5 @@
   <p class="bv-hint">⚠️ O botão ⚙️ ADMINISTRAÇÃO é sempre adicionado para o dono e não pode ser removido pelo editor.
     A verificação de pagamento acontece sempre no servidor.</p>
 </section>
-<script src="{{ url_for('static', filename='js/bv_acao.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bv_acao.js') }}?v=20261101-supportfix"></script>
 {% endblock %}

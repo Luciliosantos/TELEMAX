@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}Central CONECTA · TELEMAX{% endblock %}
+{% block content %}
+<style>
+.conecta-page .btn-primary,.conecta-page button.btn-primary{background:linear-gradient(135deg,#00d9f5,#087cf0)!important;color:#ffffff!important;border:1px solid #37e5ff!important;box-shadow:0 5px 18px #00cfff35!important;text-shadow:0 1px 2px #00152d!important;opacity:1!important}
+.conecta-page .btn-line{background:#10264a!important;color:#dff8ff!important;border:1px solid #22c9ed!important}
+.conecta-page .btn-neon{background:linear-gradient(135deg,#00d9f5,#087cf0)!important;color:#ffffff!important}
+.conecta-page button{font-weight:700;min-height:44px}
+.conecta-page{max-width:1120px;margin:24px auto 56px;padding:0 18px;color:#edf5ff}
+.conecta-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.conecta-head h1{font-size:clamp(1.55rem,4vw,2.15rem);margin:0 0 6px}
+.conecta-head p,.conecta-muted{color:#9fb2d2;margin:0;line-height:1.55}
+.conecta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.conecta-card{min-width:0;padding:22px;border:1px solid #183b68;border-radius:20px;background:linear-gradient(145deg,#101f42,#09152e);box-shadow:0 12px 32px #0003}
+.conecta-card.wide{grid-column:1/-1}
+.conecta-title{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:1.25rem}
+.conecta-number{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#00c8ed18;border:1px solid #00c8ed66;color:#53e6ff;font-weight:800}
+.conecta-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.conecta-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+.conecta-field.full{grid-column:1/-1}
+.conecta-field label{font-size:.9rem;color:#b9c9e3;font-weight:600}
+.conecta-field input,.conecta-field select,.conecta-field textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #29466f;border-radius:11px;background:#071329;color:#f4f8ff;padding:12px 13px;font:inherit;outline:none}
+.conecta-field input:focus,.conecta-field select:focus,.conecta-field textarea:focus{border-color:#20d8f5;box-shadow:0 0 0 3px #20d8f522}
+.conecta-field textarea{resize:vertical;min-height:88px}
+.conecta-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.conecta-version-actions{align-items:flex-end}
+.conecta-version-field{width:min(220px,100%);margin:0}
+.conecta-version-field input{min-height:44px}
+@media(max-width:700px){.conecta-version-actions{align-items:stretch}.conecta-version-field{width:100%}}
+.conecta-list{display:grid;gap:9px;margin:18px 0 0;padding:0;list-style:none}
+.conecta-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid #1c3559;border-radius:12px;background:#071329;min-width:0}
+.conecta-item strong{display:block;overflow-wrap:anywhere}
+.conecta-item small{color:#9fb2d2}
+.conecta-item-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.conecta-item-actions .btn{min-width:68px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;font-size:.88rem}@media(max-width:700px){.conecta-item-actions{gap:6px}.conecta-item-actions .btn{min-width:0;padding:8px 10px}}
+.conecta-url{overflow-wrap:anywhere;word-break:break-word;color:#69e8ff}
+.conecta-info{margin-top:18px;padding:14px;border-radius:12px;background:#071329;border:1px solid #1c3559;line-height:1.7}
+.conecta-empty{color:#91a5c6;padding:12px 2px}
+.conecta-hint{font-size:.82rem;color:#91a5c6}
+@media(max-width:700px){.conecta-page{padding:0 12px;margin-top:16px}.conecta-grid{grid-template-columns:1fr;gap:13px}.conecta-card,.conecta-card.wide{grid-column:1;padding:17px;border-radius:16px}.conecta-form{grid-template-columns:1fr;gap:12px}.conecta-field.full{grid-column:auto}.conecta-item{align-items:flex-start}.conecta-head .btn{width:100%;text-align:center}}
+</style>
+<section class="conecta-page">
+ <header class="conecta-head">
+  <div><h1>Central CONECTA</h1><p>Gerencie o aplicativo, servidores, redes e atualizações em um só lugar.</p></div>
+  <a class="btn btn-neon" href="{{ url_for('conecta.preview_config') }}" target="_blank" rel="noopener">Visualizar config.json</a>
+ </header>
+ <div class="conecta-grid">
+  <section class="conecta-card wide">
+   <h2 class="conecta-title"><span class="conecta-number">01</span> Configurações do aplicativo</h2>
+   <form class="conecta-form" method="post" action="{{ url_for('conecta.save_settings') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="conecta-field full"><label>Notas da versão</label><textarea name="release_notes" rows="3" placeholder="Descreva as novidades desta versão">{{ settings.release_notes or '' }}</textarea></div>
+    <div class="conecta-field"><label>E-mail de suporte</label><input type="email" name="email_feedback" value="{{ settings.email_feedback or '' }}" placeholder="suporte@exemplo.com"></div>
+    <div class="conecta-field"><label>URL de contato</label><input type="url" name="contact_url" value="{{ settings.contact_url or '' }}" placeholder="https://..."></div>
+    <div class="conecta-field"><label>URL dos termos</label><input type="url" name="terms_url" value="{{ settings.terms_url or '' }}" placeholder="https://..."></div>
+    <div class="conecta-field"><label>Verificação de usuário</label><select name="check_user"><option value="1" {% if settings.check_user=='1' %}selected{% endif %}>Ativada</option><option value="0" {% if settings.check_user=='0' %}selected{% endif %}>Desativada</option></select></div>
+    <div class="conecta-field full"><div class="conecta-actions conecta-version-actions"><button class="btn btn-primary" type="submit">Salvar configurações</button><div class="conecta-field conecta-version-field"><label for="conecta-version">Alterar versão do app</label><input id="conecta-version" name="version" type="text" inputmode="decimal" value="{{ settings.version }}" placeholder="Ex.: 1.0.1" pattern="[0-9]+(\.[0-9]+){1,3}" title="Use o formato 1.0.1" required></div></div></div>
+   </form>
+   <div class="conecta-info"><div><strong>Versão atual:</strong> {{ settings.version }}</div><div><strong>Pasta de atualização:</strong> {{ settings.update_folder }}</div><div><strong>URL de atualização:</strong><br><span class="conecta-url">{{ request.url_root.rstrip('/') }}/update/{{ settings.update_folder }}/config</span></div></div>
+  </section>
+  <section class="conecta-card">
+   <h2 class="conecta-title"><span class="conecta-number">02</span> Servidores</h2>
+   <form class="conecta-form" method="post" action="{{ url_for('conecta.save_server') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="conecta-field"><label>Nome do servidor</label><input name="name" placeholder="Ex.: Servidor Brasil" required></div>
+    <div class="conecta-field"><label>Categoria</label><select name="type"><option value="premium">Premium</option><option value="free">Free</option></select></div>
+    <div class="conecta-field full"><label>Endereço IP / Host</label><input name="server_ip" placeholder="host.exemplo.com"></div>
+    <div class="conecta-field"><label>Porta SSH</label><input name="server_port" type="number" value="22"></div>
+    <div class="conecta-field"><label>Porta SSL</label><input name="ssl_port" type="number" value="443"></div>
+    <div class="conecta-field full"><label>URL CheckUser</label><input name="check_user" placeholder="https://..."></div>
+    <div class="conecta-field"><label>Usuário SSH</label><input name="username" placeholder="Usuário"></div>
+    <div class="conecta-field"><label>Senha SSH</label><input name="password" type="password" placeholder="Senha"></div>
+    <div class="conecta-field full"><label>Bandeira / ícone</label><input name="flag" value="br.png"></div>
+    <div class="conecta-field full"><div class="conecta-actions"><button class="btn btn-primary">Adicionar servidor</button></div></div>
+   </form>
+   <ul class="conecta-list">{% for x in servers %}<li class="conecta-item"><div><strong>{{ x.name }}</strong><small>{{ x.server_ip }} · {{ x.type }}</small></div><form method="post" action="{{ url_for('conecta.delete_server',sid=x.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn btn-line" type="submit">Excluir</button></form></li>{% else %}<li class="conecta-empty">Nenhum servidor cadastrado.</li>{% endfor %}</ul>
+  </section>
+  <section class="conecta-card">
+   <h2 class="conecta-title"><span class="conecta-number">03</span> Payloads / Networks</h2>
+   <form id="conecta-payload-form" class="conecta-form" method="post" action="{{ url_for('conecta.save_payload') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {% if edit_payload %}<input type="hidden" name="id" value="{{ edit_payload.id }}">{% endif %}
+    <div class="conecta-field"><label>Nome da rede</label><input name="name" value="{{ edit_payload.name if edit_payload else '' }}" placeholder="Ex.: VIVO 4G" required></div>
+    <div class="conecta-field"><label>Operadora</label><select name="flag">{% for op in ['vivo','tim','claro','oi'] %}<option value="{{ op }}" {% if edit_payload and edit_payload.flag==op %}selected{% endif %}>{{ op }}</option>{% endfor %}</select></div>
+    <div class="conecta-field full"><label>SNI</label><input name="sni" value="{{ edit_payload.sni if edit_payload else '' }}" placeholder="Domínio SNI"></div>
+    <div class="conecta-field"><label>TLS IP</label><input name="tls_ip" value="{{ edit_payload.tls_ip if edit_payload else '' }}" placeholder="IP TLS"></div>
+    <div class="conecta-field"><label>Proxy IP</label><input name="proxy_ip" value="{{ edit_payload.proxy_ip if edit_payload else '' }}" placeholder="IP do proxy"></div>
+    <div class="conecta-field"><label>Proxy Port</label><input name="proxy_port" value="{{ edit_payload.proxy_port if edit_payload else '' }}" placeholder="Porta do proxy"></div>
+    <div class="conecta-field"><label>Tipo de conexão</label><select name="info">{% for tipo in ['Proxy','Tlsws','Ssl','Direct'] %}<option value="{{ tipo }}" {% if edit_payload and edit_payload.info==tipo %}selected{% endif %}>{{ tipo }}</option>{% endfor %}</select></div>
+    <div class="conecta-field full"><label>Payload</label><textarea name="payload" rows="4" placeholder="Cole o payload aqui">{{ edit_payload.payload if edit_payload else '' }}</textarea></div>
+    <div class="conecta-field full"><div class="conecta-actions"><button class="btn btn-primary" type="submit">{{ 'Salvar alterações' if edit_payload else 'Adicionar payload' }}</button>{% if edit_payload %}<a class="btn btn-line" href="{{ url_for('conecta.home') }}#conecta-payload-form">Cancelar</a>{% endif %}</div></div>
+   </form>
+   <ul class="conecta-list">{% for x in payloads %}<li class="conecta-item"><div><strong>{{ x.name }}</strong><small>{{ x.flag }} · {{ x.info }}</small></div><div class="conecta-item-actions"><a class="btn btn-neon" href="{{ url_for('conecta.home',editar=x.id) }}#conecta-payload-form">Editar</a><form method="post" action="{{ url_for('conecta.delete_payload',pid=x.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn btn-line" type="submit">Excluir</button></form></div></li>{% else %}<li class="conecta-empty">Nenhuma rede cadastrada.</li>{% endfor %}</ul>
+  </section>
+  <section class="conecta-card">
+   <h2 class="conecta-title"><span class="conecta-number">04</span> Portas UDP</h2>
+   <form class="conecta-form" method="post" action="{{ url_for('conecta.save_port') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="conecta-field full"><label>Porta UDP</label><input name="port" type="number" min="1" max="65535" placeholder="Ex.: 7300" required></div>
+    <div class="conecta-field full"><div class="conecta-actions"><button class="btn btn-primary">Adicionar porta</button></div></div>
+   </form>
+   <ul class="conecta-list">{% for x in ports %}<li class="conecta-item"><strong>UDP {{ x.port }}</strong><form method="post" action="{{ url_for('conecta.delete_port',pid=x.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn btn-line" type="submit">Excluir</button></form></li>{% else %}<li class="conecta-empty">Nenhuma porta cadastrada.</li>{% endfor %}</ul>
+  </section>
+  <section class="conecta-card">
+   <h2 class="conecta-title"><span class="conecta-number">05</span> Mensagem SMS</h2>
+   <form method="post" action="{{ url_for('conecta.save_sms') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="conecta-field"><label>Mensagem enviada ao aplicativo</label><textarea name="message" rows="5" placeholder="Digite a mensagem">{{ sms.message if sms else '' }}</textarea></div>
+    <div class="conecta-actions"><button class="btn btn-primary">Publicar mensagem</button></div>
+   </form>
+   <div class="conecta-info"><strong>Endpoint SMS</strong><br><span class="conecta-url">{{ request.url_root.rstrip('/') }}/update/{{ settings.update_folder }}/sms</span></div>
+  </section>
+ </div>
+</section>
+<script>
+(function(){
+ document.addEventListener('submit',async function(event){
+  const form=event.target;
+  if(!form || !form.closest('.conecta-page') || (form.method||'get').toLowerCase()!=='post') return;
+  event.preventDefault();
+  const submit=form.querySelector('button[type=submit],button:not([type])');
+  if(submit){submit.disabled=true;submit.dataset.oldText=submit.textContent;submit.textContent='Salvando...';}
+  try{
+   const response=await fetch(form.action,{method:'POST',body:new FormData(form),credentials:'same-origin',redirect:'follow'});
+   if(!response.ok || response.url.includes('/entrar')) throw new Error('Sessão expirada');
+   const html=await response.text();
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   const fresh=doc.querySelector('.conecta-page');
+   const current=document.querySelector('.conecta-page');
+   if(!fresh || !current) throw new Error('Não foi possível atualizar a tela');
+   current.replaceWith(fresh);
+  }catch(error){
+   if(submit){submit.disabled=false;submit.textContent=submit.dataset.oldText||'Salvar';}
+   alert(error.message==='Sessão expirada'?'Sua sessão expirou. Entre novamente.':'Não foi possível salvar. Verifique a conexão e tente novamente.');
+  }
+ },true);
+})();
+</script>
+{% endblock %}

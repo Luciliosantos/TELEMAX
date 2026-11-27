@@ -2,7 +2,8 @@
 {% block title %}Bot Vendas VPN — Configurações{% endblock %}
 {% block content %}
 <section class="sec">
-  <h2 class="sec-h">🤖 Central do Bot</h2>
+  <h2 class="sec-h">🤖 Bot e integrações</h2>
+  <p class="foot-note">Configure aqui o Telegram, os recebimentos e o APK. A conexão do servidor fica na área Servidor/VPS.</p>
 {% include "botvendas/partials/_tabs.html" %}
 
   <div class="mod-card">
@@ -32,13 +33,6 @@
       <button class="btn btn-line btn-sm" name="acao" value="novocodigo">Gerar novo código</button>
       <button class="btn btn-line btn-sm" name="acao" value="desvincular">Desvincular (para o bot)</button>
     </form>
-  </div>
-
-  <div class="mod-card">
-    <h3>🖥️ Servidor / VPS</h3>
-    <p class="foot-note">Conexão SSH, teste, impressão digital e instalação da chave
-    ficam na página própria do servidor.</p>
-    <a class="btn btn-neon btn-sm" href="{{ url_for('botvendas.vps_page') }}">Abrir Servidor/VPS →</a>
   </div>
 
   <div class="mod-card">

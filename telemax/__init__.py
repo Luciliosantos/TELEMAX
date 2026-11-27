@@ -79,12 +79,19 @@ def create_app(config_object=Config):
     from .admin import bp as admin_bp
     from .payments.pix import bp as pix_bp
     from .botvendas import bp as botvendas_bp
+    from .pasteupdate import bp as pasteupdate_bp
+    from .conecta import bp as conecta_bp, public_bp as conecta_public_bp
+    from .ferramentas import bp as ferramentas_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(public_bp)
     app.register_blueprint(user_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(pix_bp)
     app.register_blueprint(botvendas_bp)
+    app.register_blueprint(pasteupdate_bp)
+    app.register_blueprint(conecta_bp)
+    app.register_blueprint(conecta_public_bp)
+    app.register_blueprint(ferramentas_bp)
     # retoma bots de clientes com assinatura ativa (nada em modo teste)
     try:
         from .botvendas import botruntime

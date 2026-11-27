@@ -229,3 +229,27 @@ body:has(.bv) .flash.erro::before{content:"!";font-weight:900;flex:none}
   border-color: #dc2626 !important;
   color: #ffffff !important;
 }
+
+/* Editor de botões: corrigir cartões excessivamente altos no celular.
+   O flex-grow do bloco de informações estava ocupando o espaço vertical livre. */
+@media (max-width:640px){
+  .bv .bv-btnrow-main{
+    justify-content:flex-start;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .bv .bv-btnrow-info{
+    flex:0 0 auto;
+    width:100%;
+  }
+  .bv .bv-btnrow-acoes{
+    flex:0 0 auto;
+    width:100%;
+    margin:0;
+  }
+  .bv .bv-btnrow-acoes form{
+    flex:0 0 auto;
+    margin:0;
+  }
+  .bv .bv-edit{margin-top:8px;padding-top:8px}
+}
